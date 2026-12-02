@@ -68,6 +68,56 @@ footer{background:#081426;color:#F7F8FA;padding:35px 0}.foot{display:flex;justif
 </div></section>
 </main>
 <footer><div class="wrap"><div class="foot"><div><a class="brand" href="#" style="color:#e3ece6"><span class="mark">N</span><span>NOVARQ<small>MARKET</small></span></a><p data-i18n="footdesc">Marketplace internationale & boutique directe.<br>Une vision commerciale tournée vers le monde.</p></div><div><b data-i18n="contactus">Contact commercial</b><p><a href="mailto:novarqmarket@gmail.com">novarqmarket@gmail.com</a></p></div></div><div class="copy">© <span id="year"></span> NOVARQ MARKET. <span data-i18n="rights">Tous droits réservés.</span> · <span data-i18n="draft">Version initiale de présentation — pré-lancement</span></div></div></footer>
+  <footer>
+  <div class="wrap">
+    <div class="foot">
+
+      <div>
+        <a class="brand" href="#" style="color:#e3ece6">
+          <span class="mark">N</span>
+          <span>NOVARQ<small>MARKET</small></span>
+        </a>
+        <p>
+          Marketplace internationale & boutique directe.<br>
+          Une vision commerciale tournée vers le monde.
+        </p>
+      </div>
+
+      <div>
+        <b>Contact commercial — NOVARQ MARKET</b>
+        <p>
+          <a href="mailto:novarqmarket@gmail.com">
+            novarqmarket@gmail.com
+          </a>
+        </p>
+      </div>
+
+      <div>
+        <b>Service de livraison — NOVARQ EXPRESS DELIVERY</b>
+        <p>
+          <a href="mailto:novarqexpressdelivery@gmail.com">
+            novarqexpressdelivery@gmail.com
+          </a>
+        </p>
+        <p>Service de livraison indépendant.</p>
+      </div>
+
+    </div>
+
+    <div class="copy">
+      © <span id="year"></span> NOVARQ MARKET.
+      Tous droits réservés. · Version initiale de présentation — pré-lancement
+    </div>
+  </div>
+</footer>
+
+<script>
+document.getElementById("year").textContent =
+  new Date().getFullYear();
+</script>
+
+</body>
+</html>
 <script>
 const translations={
 fr:{topline:"Catalogue international · Demandes de renseignements",navcat:"Catégories",navmodel:"Notre modèle",navpartners:"Partenaires",navcontact:"Contact",shop:"Découvrir",eyebrow:"LE COMMERCE, SANS FRONTIÈRES",headline:'Un monde de choix.<br><span>Un seul marketplace.</span>',intro:"NOVARQ MARKET présente un catalogue de catégories et facilite les demandes de renseignements et de partenariat.",explore:"Explorer les catégories",become:"Devenir partenaire",cardtitle:"Une plateforme. Deux façons d’acheter.",carddesc:"Découvrez les offres de vendeurs partenaires et, progressivement, les produits proposés directement par NOVARQ.",stat1:"Catalogue en préparation",stat1s:"Des partenaires, plusieurs univers",stat2:"Vente directe",stat2s:"Une offre NOVARQ en développement",stat3:"Ambition internationale",stat3s:"Une croissance progressive",kicker:"DÉCOUVRIR",cathead:"Nos univers de produits",catintro:"Une sélection de catégories pour construire une destination shopping complète.",discover:"À découvrir",clothing:"Vêtements",shoes:"Chaussures",beauty:"Parfums & beauté",accessories:"Montres & accessoires",electronics:"Électronique",home:"Maison & déco",strategy:"NOTRE STRATÉGIE",modelhead:"Un modèle hybride, évolutif",modelintro:"Nous construisons la plateforme par étapes, avec une approche adaptée à son développement et à ses partenaires.",markettitle:"Vendeurs partenaires",marketdesc:"Les fournisseurs et vendeurs partenaires présentent leurs produits. NOVARQ développe son activité grâce à des accords commerciaux et des commissions convenues.",marketpill:"Démarrage prioritaire",directtitle:"Vente directe NOVARQ",directdesc:"La plateforme pourra également proposer des produits vendus directement par NOVARQ, au fur et à mesure que les ressources et les opérations le permettront.",directpill:"Déploiement progressif",partnerkicker:"REJOIGNEZ NOTRE RÉSEAU",partnerhead:"Vous êtes fournisseur ou vendeur ?",partnerintro:"NOVARQ MARKET souhaite développer des relations commerciales avec des fabricants, distributeurs et vendeurs sérieux sur plusieurs marchés.",p1:"Présentez votre entreprise et vos produits.",p2:"Discutez des conditions de partenariat.",p3:"Développez de nouvelles opportunités commerciales.",namelabel:"Nom / Entreprise",countrylabel:"Pays",typelabel:"Type de partenariat",messagelabel:"Votre message",send:"Préparer un e-mail de partenariat",formnote:"Le bouton prépare un e-mail dans votre application de messagerie. Aucun formulaire n'est stocké sur ce site.",contactus:"Contact commercial",footdesc:"Marketplace internationale & boutique directe.<br>Une vision commerciale tournée vers le monde.",rights:"Tous droits réservés.",draft:"Version initiale de présentation — pré-lancement"},
@@ -83,4 +133,4 @@ document.getElementById("lang").addEventListener("change",e=>setLang(e.target.va
 document.getElementById("partnerForm").addEventListener("submit",e=>{e.preventDefault();const company=document.getElementById("company").value;const country=document.getElementById("country").value;const kind=document.getElementById("kind").value;const message=document.getElementById("message").value;const subject=encodeURIComponent("NOVARQ MARKET — Partnership inquiry");const body=encodeURIComponent("Company: "+company+"\nCountry: "+country+"\nPartnership: "+kind+"\n\nMessage:\n"+message);window.location.href="mailto:novarqmarket@gmail.com?subject="+subject+"&body="+body;});
 document.getElementById("year").textContent=new Date().getFullYear();
 </script>
-</body></html>
+</body></html>ض
