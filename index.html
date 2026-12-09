@@ -227,6 +227,12 @@ if(!saved){const n=(navigator.language||'fr').slice(0,2).toLowerCase();saved=(T[
 setLang(saved);
 </script>
 <script type="module">
+
+const PCODES=[["TN","216"],["FR","33"],["IT","39"],["DE","49"],["ES","34"],["BE","32"],["NL","31"],["CH","41"],["GB","44"],["PT","351"],["LU","352"],["AT","43"],["SE","46"],["GR","30"],["PL","48"],["RO","40"],["IE","353"],["DZ","213"],["MA","212"],["LY","218"],["EG","20"],["SA","966"],["AE","971"],["QA","974"],["KW","965"],["TR","90"],["US","1"],["CA","1"],["CN","86"],["JP","81"],["KR","82"],["IN","91"],["RU","7"],["BR","55"],["SN","221"],["CI","225"],["AF","93"],["AL","355"],["AD","376"],["AO","244"],["AG","1268"],["AR","54"],["AM","374"],["AU","61"],["AZ","994"],["BS","1242"],["BH","973"],["BD","880"],["BB","1246"],["BY","375"],["BZ","501"],["BJ","229"],["BT","975"],["BO","591"],["BA","387"],["BW","267"],["BN","673"],["BG","359"],["BF","226"],["BI","257"],["KH","855"],["CM","237"],["CV","238"],["CF","236"],["TD","235"],["CL","56"],["CO","57"],["KM","269"],["CG","242"],["CD","243"],["CR","506"],["HR","385"],["CU","53"],["CY","357"],["CZ","420"],["DK","45"],["DJ","253"],["DM","1767"],["DO","1809"],["EC","593"],["SV","503"],["GQ","240"],["ER","291"],["EE","372"],["SZ","268"],["ET","251"],["FJ","679"],["FI","358"],["GA","241"],["GM","220"],["GE","995"],["GH","233"],["GD","1473"],["GT","502"],["GN","224"],["GW","245"],["GY","592"],["HT","509"],["HN","504"],["HK","852"],["HU","36"],["IS","354"],["ID","62"],["IR","98"],["IQ","964"],["IL","972"],["JM","1876"],["JO","962"],["KZ","7"],["KE","254"],["XK","383"],["KG","996"],["LA","856"],["LV","371"],["LB","961"],["LS","266"],["LR","231"],["LI","423"],["LT","370"],["MO","853"],["MG","261"],["MW","265"],["MY","60"],["MV","960"],["ML","223"],["MT","356"],["MR","222"],["MU","230"],["MX","52"],["MD","373"],["MC","377"],["MN","976"],["ME","382"],["MZ","258"],["MM","95"],["NA","264"],["NP","977"],["NZ","64"],["NI","505"],["NE","227"],["NG","234"],["MK","389"],["NO","47"],["OM","968"],["PK","92"],["PS","970"],["PA","507"],["PG","675"],["PY","595"],["PE","51"],["PH","63"],["PR","1787"],["RW","250"],["LC","1758"],["WS","685"],["SM","378"],["ST","239"],["RS","381"],["SC","248"],["SL","232"],["SG","65"],["SK","421"],["SI","386"],["SO","252"],["ZA","27"],["SS","211"],["LK","94"],["SD","249"],["SR","597"],["SY","963"],["TW","886"],["TJ","992"],["TZ","255"],["TH","66"],["TL","670"],["TG","228"],["TT","1868"],["TM","993"],["UG","256"],["UA","380"],["UY","598"],["UZ","998"],["VA","379"],["VE","58"],["VN","84"],["YE","967"],["ZM","260"],["ZW","263"]];
+const flag=c=>String.fromCodePoint(...[...c].map(x=>127397+x.charCodeAt(0)));
+['aph','sph','pph'].forEach(id=>{const i=document.getElementById(id);if(!i||i.dataset.pc)return;i.dataset.pc='1';const s=document.createElement('select');s.id=id+'c';s.className='pcs';s.setAttribute('aria-label','country code');s.innerHTML=PCODES.map(([c,d])=>`<option value="${d}">${flag(c)} +${d}</option>`).join('');const w=document.createElement('div');w.style.cssText='display:flex;gap:6px;direction:ltr';s.style.cssText='width:116px;flex:none;margin:0';i.parentNode.insertBefore(w,i);w.appendChild(s);w.appendChild(i);i.style.flex='1';i.style.minWidth='0';i.placeholder='XX XXX XXX';i.setAttribute('inputmode','tel')});
+function phFull(id){const d=document.getElementById(id).value.replace(/[^0-9]/g,'').replace(/^0+/,'');return d?'+'+document.getElementById(id+'c').value+d:''}
+function phSet(id,v){const i=document.getElementById(id),s=document.getElementById(id+'c');v=(v||'').replace(/\s/g,'');if(v[0]==='+'){const m=PCODES.map(x=>x[1]).filter(d=>v.startsWith('+'+d)).sort((a,b)=>b.length-a.length)[0];if(m){s.value=m;i.value=v.slice(m.length+1);return}}i.value=v}
 // === Firebase: colle ici ta config (Project settings > Your apps > Web) ===
 const FIREBASE_CONFIG = {apiKey:"AIzaSyBXcSe6pEx28GRo6IByYCn7psMMtyn2z60",authDomain:"novarqmarket-28ee8.firebaseapp.com",projectId:"novarqmarket-28ee8",storageBucket:"novarqmarket-28ee8.firebasestorage.app",messagingSenderId:"943126077969",appId:"1:943126077969:web:defda7c6f8b4b5047b47b0"};
 // ==========================================================================
@@ -260,20 +266,20 @@ if(FIREBASE_CONFIG){
     try{const F=await import('https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js');const db=F.getFirestore(app),ref=F.doc(db,'sellers',user.uid);
       const ex=await F.getDoc(ref);if(ex.exists()){selmsg.style.color='#067647';selmsg.textContent=tt().sel_exists;return}
       const v=id=>document.getElementById(id).value.trim();
-      await F.setDoc(ref,{business:v('sbiz'),type:v('stype'),registration:v('sreg'),country:v('sctry'),phone:v('sph'),categories:v('scat'),website:v('ssite'),email:user.email,status:'pending',createdAt:F.serverTimestamp()});
+      await F.setDoc(ref,{business:v('sbiz'),type:v('stype'),registration:v('sreg'),country:v('sctry'),phone:phFull('sph'),categories:v('scat'),website:v('ssite'),email:user.email,status:'pending',createdAt:F.serverTimestamp()});
       selmsg.style.color='#067647';selmsg.textContent=tt().sel_ok;
     }catch(x){selmsg.textContent=tt().sel_err}});
   pm.addEventListener('click',e=>{if(e.target===pm)pm.classList.remove('on')});
   document.getElementById('plogout').onclick=async()=>{pm.classList.remove('on');await U.signOut(auth)};
   openProfile=async()=>{
     pmsg.textContent='';document.getElementById('pmail').textContent=user.email;
-    const dn=(user.displayName||'').split(' ');document.getElementById('pfn').value=dn[0]||'';document.getElementById('pln').value=dn.slice(1).join(' ');document.getElementById('pph').value='';
+    const dn=(user.displayName||'').split(' ');document.getElementById('pfn').value=dn[0]||'';document.getElementById('pln').value=dn.slice(1).join(' ');phSet('pph','');
     pm.classList.add('on');
-    try{const F=await import('https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js');const d=await F.getDoc(F.doc(F.getFirestore(app),'users',user.uid));if(d.exists()){const v=d.data();document.getElementById('pfn').value=v.firstName||'';document.getElementById('pln').value=v.lastName||'';document.getElementById('pph').value=v.phone||''}}catch(x){}
+    try{const F=await import('https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js');const d=await F.getDoc(F.doc(F.getFirestore(app),'users',user.uid));if(d.exists()){const v=d.data();document.getElementById('pfn').value=v.firstName||'';document.getElementById('pln').value=v.lastName||'';phSet('pph',v.phone||'')}}catch(x){}
   };
   document.getElementById('profForm').addEventListener('submit',async e=>{
     e.preventDefault();
-    const fn=document.getElementById('pfn').value.trim(),ln=document.getElementById('pln').value.trim(),ph=document.getElementById('pph').value.trim();
+    const fn=document.getElementById('pfn').value.trim(),ln=document.getElementById('pln').value.trim(),ph=phFull('pph');
     try{await U.updateProfile(user,{displayName:(fn+' '+ln).trim()});showUser();pmsg.textContent=tt().saved}catch(x){pmsg.textContent=''}
     try{const F=await import('https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js');await F.setDoc(F.doc(F.getFirestore(app),'users',user.uid),{firstName:fn,lastName:ln,phone:ph,email:user.email},{merge:true})}catch(x){}
   });
@@ -325,7 +331,7 @@ if(FIREBASE_CONFIG){
     try{
       if(mode==='login'){const lc=await U.signInWithEmailAndPassword(auth,em,pw);if(!lc.user.emailVerified){try{await U.sendEmailVerification(lc.user)}catch(x){}}}
       else{
-        const fn=document.getElementById('afn').value.trim(),ln=document.getElementById('aln').value.trim(),ph=document.getElementById('aph').value.trim();
+        const fn=document.getElementById('afn').value.trim(),ln=document.getElementById('aln').value.trim(),ph=phFull('aph');
         const cr=await U.createUserWithEmailAndPassword(auth,em,pw);
         try{await U.sendEmailVerification(cr.user);msg.textContent=tt().verifysent}catch(x){}
         try{await U.updateProfile(cr.user,{displayName:(fn+' '+ln).trim()});user=cr.user;showUser()}catch(x){}
