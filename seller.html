@@ -15,7 +15,7 @@
 <label>الوصف</label><textarea id="ds" rows="3" maxlength="500"></textarea>
 <label>صورة المنتج</label><input id="im" type="file" accept="image/*">
 <button class="btn go" id="add">إرسال للمراجعة</button><p class="msg" id="am"></p></div>
-<div class="card"><h2>منتجاتي</h2><div id="list"></div></div></div></div>
+<div class="card"><h2>منتجاتي</h2><div id="list"></div></div><div class="card"><h2>طلبات منتجاتي</h2><div id="olist"></div></div></div></div>
 <script type="module">
 const CFG={apiKey:"AIzaSyBXcSe6pEx28GRo6IByYCn7psMMtyn2z60",authDomain:"novarqmarket-28ee8.firebaseapp.com",projectId:"novarqmarket-28ee8",storageBucket:"novarqmarket-28ee8.firebasestorage.app",messagingSenderId:"943126077969",appId:"1:943126077969:web:defda7c6f8b4b5047b47b0"};
 const $=i=>document.getElementById(i);
@@ -30,6 +30,10 @@ function shrink(file){return new Promise((res,rej)=>{const r=new FileReader();r.
 async function load(){const q=F.query(F.collection(db,'products'),F.where('sellerId','==',me.uid));const s=await F.getDocs(q);
  const l=s.docs.map(d=>({id:d.id,...d.data()}));
  $('list').innerHTML=l.length?l.map(x=>`<div class="p card" data-id="${esc(x.id)}"><img src="${esc(x.image)}" alt=""><div><b>${esc(x.name)}</b><br><small>${esc(x.price)} € · ${esc(x.category)}</small><br><span class="badge ${esc(x.status)}">${ST[x.status]||esc(x.status)}</span></div><button class="btn no" data-d="1">حذف</button></div>`).join(''):'<div class="empty">ما زال ما أضفت حتى منتج</div>'}
+const OST={new:'جديد',contacted:'قيد المعالجة',done:'مكتمل',cancelled:'ملغى'};
+async function loadO(){const s=await F.getDocs(F.query(F.collection(db,'sellerOrders'),F.where('sellerId','==',me.uid)));
+ const l=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>((b.createdAt&&b.createdAt.seconds)||0)-((a.createdAt&&a.createdAt.seconds)||0));
+ $('olist').innerHTML=l.length?l.map(x=>`<div class="p card"><div><b>${esc(x.productName)}</b> × ${esc(x.qty)}<br><small>${esc(x.country)} · ${esc(x.city)}</small><br><span class="badge ${x.status==='done'?'approved':x.status==='cancelled'?'rejected':'pending'}">${OST[x.status]||esc(x.status)}</span></div></div>`).join(''):'<div class="empty">ما فما حتى طلب بعد</div>'}
 $('list').onclick=async e=>{const b=e.target.closest('button[data-d]');if(!b||!confirm('حذف المنتج؟'))return;try{await F.deleteDoc(F.doc(db,'products',b.closest('.card').dataset.id));load()}catch(x){alert(x.code||x.message)}};
 $('add').onclick=async()=>{const m=$('am');m.className='msg';m.textContent='';
  const name=$('nm').value.trim(),price=parseFloat($('pr').value),f=$('im').files[0];
@@ -48,5 +52,5 @@ U.onAuthStateChanged(auth,async u=>{
  if(!d){$('wait').hidden=false;$('panel').hidden=true;$('wt').textContent='ما عندكش طلب بائع. اضغط "Vendre" في الموقع.';return}
  if(d.status!=='approved'){$('wait').hidden=false;$('panel').hidden=true;$('wt').textContent=d.status==='rejected'?'تم رفض طلبك.':'طلبك قيد المراجعة. ارجع بعد القبول.';return}
  me={uid:u.uid,business:d.business};$('wait').hidden=true;$('panel').hidden=false;
- try{await load()}catch(x){$('list').innerHTML='<div class="empty">تعذّر التحميل</div>'}});
+ try{await loadO()}catch(x){}try{await load()}catch(x){$('list').innerHTML='<div class="empty">تعذّر التحميل</div>'}});
 </script></body></html>
