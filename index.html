@@ -474,17 +474,66 @@ q:[["Come ordinare?","Apri un prodotto, premi «Richiedi questo prodotto», inse
 ["Lingue e prezzi","Il sito è disponibile in 22 lingue (menu in alto). Prezzi in EUR, conversione USD indicativa.","lingua lingue prezzo valuta euro dollaro"],
 ["Commissioni venditore","Le condizioni commerciali per i venditori (commissioni, pagamenti) saranno precisate prima dell'apertura commerciale.","commissione commissioni tariffe venditore"]]}
 };
+
+var X={
+fr:[["Mot de passe oublié","Sur la fenêtre de connexion, utilisez « Mot de passe oublié » : un e-mail de réinitialisation vous est envoyé. Vérifiez aussi vos spams.","oublie oublier reinitialiser reset mot passe password mdp"],
+["E-mail de vérification","Après l'inscription, un e-mail de vérification est envoyé. Cliquez sur le lien, puis reconnectez-vous. Vérifiez aussi vos spams.","verification verifier confirmer lien email recu"],
+["Ajouter un produit","Après validation de votre compte vendeur, ouvrez l'espace vendeur : nom, prix, catégorie, description et photo. Le produit apparaît sur le site après approbation de l'administration.","ajouter produit publier photo article mettre"],
+["Délai de réponse","Nous répondons par e-mail ou téléphone dès que possible. Aucun délai précis n'est garanti pendant le pré-lancement.","delai reponse quand combien temps repondre attendre"],
+["Qui êtes-vous ?","NOVARQ MARKET est édité par NOVARQ GROUP (société en cours de création). Le site est en pré-lancement : les ventes ne sont pas encore ouvertes officiellement.","societe entreprise qui etes fiable serieux arnaque confiance legit"],
+["Panier / facture","Il n'y a pas encore de panier ni de facture en ligne. Vous envoyez une demande par produit et notre équipe vous confirme les détails.","panier facture recu quantite plusieurs cart invoice"],
+["Pays disponibles","NOVARQ vise plusieurs pays, étape par étape. Indiquez votre pays dans la demande : notre équipe confirme la disponibilité et la livraison.","pays disponible international europe tunisie france italie livre"],
+["Réseaux sociaux / WhatsApp","Nos réseaux sociaux et WhatsApp arrivent bientôt. Pour l'instant, écrivez-nous par e-mail.","whatsapp facebook instagram tiktok reseaux social telephone appeler"],
+["Problème / réclamation","Écrivez-nous à novarqmarket@gmail.com ou via « Support client » en décrivant votre problème et votre produit.","probleme reclamation plainte erreur bug souci defectueux"],
+["Partenariat fournisseur","Utilisez le formulaire « Vous êtes fournisseur ou vendeur ? » en bas de page, ou créez un compte vendeur.","partenariat fournisseur fabricant grossiste distributeur partner"]],
+en:[["Forgot password","In the login window use “Forgot password”: a reset email is sent. Check your spam folder too.","forgot forgotten reset password lost"],
+["Verification email","After sign-up a verification email is sent. Click the link, then log in again. Check your spam folder too.","verification verify confirm link email received"],
+["Add a product","After your seller account is approved, open the seller area: name, price, category, description and photo. The product appears on the site after admin approval.","add product publish photo item list upload"],
+["Response time","We reply by email or phone as soon as possible. No exact delay is guaranteed during pre-launch.","response reply how long when wait time"],
+["Who are you?","NOVARQ MARKET is operated by NOVARQ GROUP (company being set up). The site is in pre-launch: sales are not officially open yet.","company who trust legit reliable scam serious"],
+["Cart / invoice","There is no cart or online invoice yet. You send one request per product and our team confirms the details.","cart invoice receipt quantity several multiple"],
+["Available countries","NOVARQ targets several countries, step by step. Give your country in the request: our team confirms availability and delivery.","country countries available international europe tunisia france italy ship"],
+["Social media / WhatsApp","Our social media and WhatsApp are coming soon. For now, write to us by email.","whatsapp facebook instagram tiktok social phone call"],
+["Problem / complaint","Write to novarqmarket@gmail.com or use “Customer support”, describing your problem and product.","problem complaint issue error bug defective broken"],
+["Supplier partnership","Use the “Are you a supplier or seller?” form at the bottom of the page, or create a seller account.","partnership supplier manufacturer wholesale distributor partner"]],
+ar:[["نسيت كلمة السر","في نافذة الدخول اضغط «نسيت كلمة السر»: يتبعثلك إيميل لإعادة التعيين. شوف حتى فولدر Spam.","نسيت نسيان كلمة السر باسورد استرجاع"],
+["إيميل التفعيل","بعد التسجيل يتبعثلك إيميل تفعيل. اضغط الرابط وارجع سجل الدخول. شوف حتى Spam.","تفعيل تاكيد رابط ايميل وصلني"],
+["نزيد منتج","بعد قبول حسابك كبائع، ادخل فضاء البائع: الاسم والسعر والصنف والوصف والصورة. المنتج يظهر في الموقع بعد موافقة الإدارة.","زيد اضافة منتج نشر صورة نحط نعرض"],
+["وقت الرد","نردو بالإيميل ولا الهاتف في أقرب وقت. ما نضمنوش وقت محدد في مرحلة ما قبل الإطلاق.","وقت رد قداش متى نستنى مدة"],
+["شكون انتم؟","NOVARQ MARKET تشغلو NOVARQ GROUP (شركة قيد التأسيس). الموقع في مرحلة ما قبل الإطلاق: البيع مش مفتوح رسميا بعد.","شركة شكون انتم ثقة موثوق نصب جدية"],
+["سلة / فاتورة","ما فماش سلة ولا فاتورة إلكترونية تو. تبعث طلب لكل منتج وفريقنا يأكد التفاصيل.","سلة فاتورة وصل كمية برشا"],
+["الدول المتوفرة","NOVARQ يستهدف عدة دول خطوة بخطوة. اكتب بلدك في الطلب وفريقنا يأكد التوفر والتوصيل.","دول بلد بلاد متوفر دولي اوروبا تونس فرنسا ايطاليا"],
+["واتساب / تواصل","صفحاتنا وواتساب قريبا. تو راسلنا بالإيميل.","واتساب فيسبوك انستغرام تيك توك تواصل اتصل"],
+["مشكل / شكاية","راسلنا على novarqmarket@gmail.com ولا «دعم الحرفاء» واشرح مشكلك والمنتج.","مشكل شكاية شكوى خطأ عطب خربان"],
+["شراكة مورد","استعمل نموذج «أنت مورد أو بائع؟» في آخر الصفحة، ولا اعمل حساب بائع.","شراكة مورد مصنع جملة موزع"]],
+it:[["Password dimenticata","Nella finestra di accesso usa «Password dimenticata»: ricevi un'email di reimpostazione. Controlla anche lo spam.","dimenticata dimenticato reimpostare password reset"],
+["Email di verifica","Dopo la registrazione viene inviata un'email di verifica. Clicca il link, poi accedi di nuovo. Controlla anche lo spam.","verifica verificare conferma link email ricevuta"],
+["Aggiungere un prodotto","Dopo l'approvazione dell'account venditore, apri l'area venditore: nome, prezzo, categoria, descrizione e foto. Il prodotto appare dopo l'approvazione dell'amministrazione.","aggiungere prodotto pubblicare foto articolo"],
+["Tempi di risposta","Rispondiamo via email o telefono il prima possibile. Nessun tempo preciso è garantito durante il pre-lancio.","tempi risposta quando quanto tempo attendere"],
+["Chi siete?","NOVARQ MARKET è gestito da NOVARQ GROUP (società in fase di costituzione). Il sito è in pre-lancio: le vendite non sono ancora ufficialmente aperte.","societa azienda chi siete affidabile truffa fiducia serio"],
+["Carrello / fattura","Non c'è ancora carrello né fattura online. Invii una richiesta per prodotto e il team conferma i dettagli.","carrello fattura ricevuta quantita piu"],
+["Paesi disponibili","NOVARQ punta a più paesi, passo dopo passo. Indica il tuo paese nella richiesta: il team conferma disponibilità e consegna.","paese paesi disponibile internazionale europa tunisia francia italia"],
+["Social / WhatsApp","I nostri social e WhatsApp arrivano presto. Per ora scrivici via email.","whatsapp facebook instagram tiktok social telefono chiamare"],
+["Problema / reclamo","Scrivi a novarqmarket@gmail.com o usa «Supporto» descrivendo problema e prodotto.","problema reclamo errore difettoso guasto"],
+["Partnership fornitore","Usa il modulo «Sei un fornitore o venditore?» in fondo alla pagina, o crea un account venditore.","partnership fornitore produttore ingrosso distributore"]]};
+for(var k in X)D[k].q=D[k].q.concat(X[k]);
 var P=document.getElementById('cbP'),M=document.getElementById('cbM'),Q=document.getElementById('cbQ'),IN=document.getElementById('cbIn'),open0=false,pend=null;
 function L(){var l=document.documentElement.lang;return D[l]||D.en}
 function add(t,c){var d=document.createElement('div');d.className='cbm '+c;d.textContent=t;M.appendChild(d);M.scrollTop=M.scrollHeight}
 function draw(){var d=L();document.getElementById('cbT').textContent=d.t;IN.placeholder=d.ph;Q.innerHTML='';d.q.slice(0,6).forEach(function(x){var b=document.createElement('button');b.type='button';b.textContent=x[0];b.onclick=function(){pend=null;add(x[0],'cbu');add(x[1],'cbb')};Q.appendChild(b)})}
-function ans(s){var d=L();s=s.toLowerCase();var best=null,n=0;d.q.forEach(function(x,i){var kw=Object.keys(D).map(function(k){return D[k].q[i][2]}).join(' ');var c=0;kw.split(' ').forEach(function(w){if(w&&s.indexOf(w)>-1)c++});if(c>n){n=c;best=x}});return best?best[1]:null}
+function nz(t){t=String(t).toLowerCase();try{t=t.normalize('NFD').replace(/[̀-ͯ]/g,'')}catch(e){}return t.replace(/[^a-z0-9؀-ۿ ]/g,' ')}
+function lev(a,b){if(Math.abs(a.length-b.length)>1)return 9;var m=[],i,j;for(i=0;i<=a.length;i++){m[i]=[i]}for(j=1;j<=b.length;j++)m[0][j]=j;for(i=1;i<=a.length;i++)for(j=1;j<=b.length;j++)m[i][j]=Math.min(m[i-1][j]+1,m[i][j-1]+1,m[i-1][j-1]+(a[i-1]===b[j-1]?0:1));return m[a.length][b.length]}
+function ans(s){var d=L();var raw=s.toLowerCase();if(/^\s*(bo?u?n?jour|bonsoir|salut|slt|coucou|hello|hi|hey|salam|salem|ciao|buongiorno|buonasera|hola|hallo|مرحبا|سلام|السلام|اهلا|أهلا|صباح|مساء|عسلامة|عسلامه)[\s!.؟?]*$/i.test(raw))return d.hi;
+ var ws=nz(s).split(' ').filter(function(w){return w.length>1});var best=null,n=0;
+ d.q.forEach(function(x,i){var kw=nz(Object.keys(D).map(function(k){return D[k].q[i]?D[k].q[i][2]:''}).join(' ')).split(' ').filter(Boolean);var c=0;
+  ws.forEach(function(w){for(var j=0;j<kw.length;j++){var k=kw[j];if(w===k||(k.length>3&&(w.indexOf(k)>-1||k.indexOf(w)>-1&&w.length>3))||(w.length>4&&lev(w,k)<=1)){c++;break}}});
+  if(c>0&&c>=n){n=c;best=x}});return best?best[1]:null}
 function send(q,em){var d=L(),E=window.EJS||{};if(!(E.key&&E.service&&E.template)){add(d.ko,'cbb');return}
  fetch('https://api.emailjs.com/api/v1.0/email/send',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({service_id:E.service,template_id:E.template,user_id:E.key,template_params:{product:'Question client (Chatbot)',qty:'-',price:'-',seller:'-',city:'-',country:'-',address:'-',phone:'-',email:em,note:q}})}).then(function(r){if(!r.ok)throw 0;add(d.ok,'cbb')}).catch(function(){add(d.ko,'cbb')})}
 document.getElementById('cbF').onclick=function(){P.classList.toggle('on');if(P.classList.contains('on')&&!open0){open0=true;draw();add(L().hi,'cbb')}};
 document.getElementById('cbX').onclick=function(){P.classList.remove('on')};
 document.getElementById('cbI').onsubmit=function(e){e.preventDefault();var v=IN.value.trim();if(!v)return;add(v,'cbu');IN.value='';var d=L();
- if(pend){if(/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)){var q=pend;pend=null;send(q,v)}else add(d.bad,'cbb');return}
+ if(pend){if(/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)){var q=pend;pend=null;send(q,v)}else{var a2=ans(v);if(a2){pend=null;add(a2,'cbb')}else add(d.bad,'cbb')}return}
  var a=ans(v);if(a){add(a,'cbb')}else{pend=v;add(d.nf,'cbb');add(d.em,'cbb')}};
 document.getElementById('lang').addEventListener('change',function(){if(open0){M.innerHTML='';pend=null;draw();add(L().hi,'cbb')}});
 })();
