@@ -235,6 +235,7 @@ if(!saved){const n=(navigator.language||'fr').slice(0,2).toLowerCase();saved=(T[
 setLang(saved);
 </script>
 <script type="module">
+window.EJS={service:'service_tzfwtfi',template:'template_wt22npc',key:'YJWOSpimCw101xYlr'};
 
 (function(){const t=document.getElementById('carT');if(!t)return;const n=3,d=[...document.querySelectorAll('#carD i')];let k=0,tm=null;
 function go(i){k=(i+n)%n;t.style.transform='translateX('+(-100*k)+'%)';d.forEach((e,x)=>e.classList.toggle('on',x===k))}
@@ -296,6 +297,7 @@ document.getElementById('ordForm').addEventListener('submit',async e=>{e.prevent
  try{const F=await import('https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js');const v=id=>document.getElementById(id).value.trim();
   const odb=F.getFirestore(app),oid=F.doc(F.collection(odb,'orders')).id;await F.setDoc(F.doc(odb,'orders',oid),{productId:CUR.id,productName:CUR.name,price:Number(CUR.price)||0,sellerId:CUR.sellerId,business:CUR.business||'',qty:q,buyerUid:user.uid,buyerEmail:user.email,phone:phFull('oph'),country:v('octry'),city:v('ocity'),address:v('oaddr'),note:v('onote'),status:'new',createdAt:F.serverTimestamp()});
   try{await F.setDoc(F.doc(odb,'sellerOrders',oid),{productId:CUR.id,productName:CUR.name,sellerId:CUR.sellerId,buyerUid:user.uid,qty:q,country:v('octry'),city:v('ocity'),status:'new',createdAt:F.serverTimestamp()})}catch(x){}
+  try{const E=window.EJS||{};if(E.key&&E.service&&E.template)fetch('https://api.emailjs.com/api/v1.0/email/send',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({service_id:E.service,template_id:E.template,user_id:E.key,template_params:{product:CUR.name,qty:q,price:CUR.price,seller:CUR.business||'',city:v('ocity'),country:v('octry'),address:v('oaddr'),phone:phFull('oph'),email:user.email,note:v('onote')}})}).catch(()=>{})}catch(z){}
   m.style.color='#067647';m.textContent=tt().ord_ok;document.getElementById('ordForm').reset();document.getElementById('oqty').value=1}
  catch(x){m.textContent=tt().ord_err}});
 (async()=>{try{const F=await import('https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js');const s=await F.getDocs(F.query(F.collection(F.getFirestore(app),'products'),F.where('status','==','approved')));const g=document.querySelector('.pgrid.g3');if(!g||s.empty)return;const items=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.createdAt&&b.createdAt.seconds||0)-(a.createdAt&&a.createdAt.seconds||0));
