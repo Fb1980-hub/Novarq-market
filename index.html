@@ -393,5 +393,62 @@ document.getElementById('ordForm').addEventListener('submit',async e=>{e.prevent
 }
 </script>
 
+<style>
+#cbF{position:fixed;bottom:18px;inset-inline-end:18px;width:56px;height:56px;border-radius:50%;border:0;background:#C6A45A;color:#10243D;font-size:26px;box-shadow:0 4px 14px rgba(0,0,0,.3);cursor:pointer;z-index:40}
+#cbP{position:fixed;bottom:84px;inset-inline-end:14px;width:min(340px,calc(100vw - 28px));max-height:70vh;background:#fff;border-radius:16px;box-shadow:0 8px 28px rgba(0,0,0,.28);z-index:41;display:none;flex-direction:column;overflow:hidden;font-size:14px}
+#cbP.on{display:flex}
+#cbH{background:#10243D;color:#F3D27A;padding:12px 14px;font-weight:700;display:flex;justify-content:space-between;align-items:center}
+#cbH button{background:none;border:0;color:#fff;font-size:22px;cursor:pointer}
+#cbM{flex:1;overflow:auto;padding:12px;display:flex;flex-direction:column;gap:8px;min-height:140px}
+.cbm{padding:9px 12px;border-radius:12px;max-width:88%;line-height:1.6;white-space:pre-line}
+.cbb{background:#F2F4F7;color:#10243D;align-self:flex-start}
+.cbu{background:#10243D;color:#fff;align-self:flex-end}
+#cbQ{display:flex;flex-wrap:wrap;gap:6px;padding:8px 12px;border-top:1px solid #eee}
+#cbQ button{border:1px solid #C6A45A;background:#fff;color:#10243D;border-radius:14px;padding:6px 10px;font:inherit;font-size:12px;cursor:pointer}
+#cbI{display:flex;border-top:1px solid #eee}
+#cbI input{flex:1;border:0;padding:12px;font:inherit;min-width:0;outline:0}
+#cbI button{border:0;background:#C6A45A;color:#10243D;padding:0 16px;font-weight:700;cursor:pointer}
+</style>
+<button id="cbF" aria-label="Chat">💬</button>
+<div id="cbP" role="dialog"><div id="cbH"><span id="cbT"></span><button id="cbX" aria-label="Close">×</button></div><div id="cbM"></div><div id="cbQ"></div><form id="cbI"><input id="cbIn" autocomplete="off"><button>➤</button></form></div>
+<script>
+(function(){
+var D={
+fr:{t:"Assistant NOVARQ",hi:"Bonjour 👋 Comment puis-je vous aider ?",ph:"Votre question…",nf:"Je n'ai pas la réponse exacte. Écrivez-nous à novarqmarket@gmail.com ou utilisez la section Support en bas de page.",
+q:[["Comment commander ?","Ouvrez un produit, cliquez sur commander, renseignez votre téléphone et votre adresse. Le vendeur et notre équipe traitent votre demande.","commander commande acheter produit order"],
+["Paiement ?","Le paiement en ligne n'est pas encore disponible : NOVARQ MARKET est en pré-lancement. Notre équipe vous contacte après votre demande.","paiement payer carte prix pay"],
+["Livraison ?","NOVARQ EXPRESS DELIVERY, notre service de livraison, arrive bientôt. Les détails seront communiqués après votre commande.","livraison livrer delai expedition delivery"],
+["Devenir vendeur","Cliquez sur « Espace vendeur » (pied de page), créez un compte vendeur. Après validation par l'administration, vous pouvez ajouter vos produits.","vendeur vendre partenaire seller"],
+["Contact","Écrivez-nous à novarqmarket@gmail.com ou via la section Support en bas de page.","contact support aide email mail"]]},
+en:{t:"NOVARQ Assistant",hi:"Hello 👋 How can I help you?",ph:"Your question…",nf:"I don't have the exact answer. Email us at novarqmarket@gmail.com or use the Support section at the bottom of the page.",
+q:[["How to order?","Open a product, tap order, enter your phone and address. The seller and our team will handle your request.","order buy product purchase"],
+["Payment?","Online payment is not available yet: NOVARQ MARKET is in pre-launch. Our team contacts you after your request.","payment pay card price"],
+["Delivery?","NOVARQ EXPRESS DELIVERY, our delivery service, is coming soon. Details are shared after your order.","delivery shipping ship"],
+["Become a seller","Tap “Seller area” (footer), create a seller account. After admin approval you can add your products.","seller sell partner"],
+["Contact","Email novarqmarket@gmail.com or use the Support section at the bottom of the page.","contact support help email mail"]]},
+ar:{t:"مساعد NOVARQ",hi:"مرحبا 👋 كيفاش نجم نعاونك؟",ph:"اكتب سؤالك…",nf:"ما عنديش الجواب بالضبط. راسلنا على novarqmarket@gmail.com ولا استعمل قسم الدعم في آخر الصفحة.",
+q:[["كيفاش نطلب؟","افتح المنتج، اضغط طلب، واكتب هاتفك وعنوانك. البائع وفريقنا يتكلفو بطلبك.","طلب نطلب اشري شراء منتج"],
+["الدفع؟","الدفع أونلاين مش متوفر تو: NOVARQ MARKET في مرحلة ما قبل الإطلاق. فريقنا يتصل بيك بعد طلبك.","دفع ندفع بطاقة سعر"],
+["التوصيل؟","NOVARQ EXPRESS DELIVERY خدمة التوصيل متاعنا، قريبا. التفاصيل تتبعث بعد طلبك.","توصيل توصيل شحن"],
+["نولي بائع","اضغط «فضاء البائع» (آخر الصفحة) واعمل حساب بائع. بعد موافقة الإدارة تنجم تزيد منتجاتك.","بائع نبيع بيع شريك"],
+["اتصال","راسلنا على novarqmarket@gmail.com ولا استعمل قسم الدعم في آخر الصفحة.","اتصال دعم مساعدة ايميل"]]},
+it:{t:"Assistente NOVARQ",hi:"Ciao 👋 Come posso aiutarti?",ph:"La tua domanda…",nf:"Non ho la risposta esatta. Scrivici a novarqmarket@gmail.com o usa la sezione Supporto in fondo alla pagina.",
+q:[["Come ordinare?","Apri un prodotto, premi ordina, inserisci telefono e indirizzo. Venditore e team gestiranno la richiesta.","ordinare ordine comprare prodotto"],
+["Pagamento?","Il pagamento online non è ancora disponibile: NOVARQ MARKET è in pre-lancio. Il team ti contatta dopo la richiesta.","pagamento pagare carta prezzo"],
+["Consegna?","NOVARQ EXPRESS DELIVERY, il nostro servizio di consegna, arriva presto.","consegna spedizione"],
+["Diventare venditore","Premi «Area venditore» (in fondo), crea un account venditore. Dopo l'approvazione puoi aggiungere i prodotti.","venditore vendere partner"],
+["Contatti","Scrivici a novarqmarket@gmail.com o usa la sezione Supporto.","contatto supporto aiuto email"]]}
+};
+var P=document.getElementById('cbP'),M=document.getElementById('cbM'),Q=document.getElementById('cbQ'),IN=document.getElementById('cbIn'),open0=false;
+function L(){var l=document.documentElement.lang;return D[l]||D.en}
+function add(t,c){var d=document.createElement('div');d.className='cbm '+c;d.textContent=t;M.appendChild(d);M.scrollTop=M.scrollHeight}
+function draw(){var d=L();document.getElementById('cbT').textContent=d.t;IN.placeholder=d.ph;Q.innerHTML='';d.q.forEach(function(x,i){var b=document.createElement('button');b.type='button';b.textContent=x[0];b.onclick=function(){add(x[0],'cbu');add(x[1],'cbb')};Q.appendChild(b)})}
+function ans(s){var d=L();s=s.toLowerCase();var best=null,n=0;d.q.forEach(function(x,i){var kw=Object.keys(D).map(function(k){return D[k].q[i][2]}).join(' ');var c=0;kw.split(' ').forEach(function(w){if(w&&s.indexOf(w)>-1)c++});if(c>n){n=c;best=x}});return best?best[1]:d.nf}
+document.getElementById('cbF').onclick=function(){P.classList.toggle('on');if(P.classList.contains('on')&&!open0){open0=true;draw();add(L().hi,'cbb')}};
+document.getElementById('cbX').onclick=function(){P.classList.remove('on')};
+document.getElementById('cbI').onsubmit=function(e){e.preventDefault();var v=IN.value.trim();if(!v)return;add(v,'cbu');IN.value='';add(ans(v),'cbb')};
+document.getElementById('lang').addEventListener('change',function(){if(open0){M.innerHTML='';draw();add(L().hi,'cbb')}});
+})();
+</script>
 </body>
 </html>
