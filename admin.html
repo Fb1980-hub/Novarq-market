@@ -60,7 +60,7 @@ $('list').onclick=async e=>{const b=e.target.closest('button[data-a]');if(!b)ret
  try{await F.updateDoc(F.doc(db,'sellers',id),{status:b.dataset.a,reviewedAt:F.serverTimestamp()});const it=items.find(i=>i.id===id);if(it)it.status=b.dataset.a;render()}catch(x){alert('تعذّر التحديث: '+(x.code||x.message))}};
 $('lg').onclick=async()=>{$('lm').textContent='';try{await U.signInWithEmailAndPassword(auth,$('em').value.trim(),$('pw').value)}catch(x){$('lm').textContent='بيانات الدخول غير صحيحة'}};
 $('out').onclick=()=>U.signOut(auth);
-$('rf').onclick=async()=>{try{if(mode==='s')await load();else if(mode==='p')await loadP()}catch(x){}};
+$('rf').onclick=async()=>{const b=$('rf');b.disabled=true;b.textContent='…';try{if(mode==='s')await load();else if(mode==='p')await loadP();else if(mode==='o'){if(ounsub){ounsub();ounsub=null}startO()}b.textContent='✓'}catch(x){b.textContent='✗';alert('تعذّر التحديث: '+(x.code||x.message))}setTimeout(()=>{b.textContent='↻';b.disabled=false},900)};
 U.onAuthStateChanged(auth,async u=>{
  if(!u){if(ounsub){ounsub();ounsub=null}$('login').hidden=false;$('panel').hidden=true;$('out').hidden=true;return}
  if(u.email!==ADMIN||!u.emailVerified){$('lm').textContent='هذا الحساب لا يملك صلاحية الإدارة';await U.signOut(auth);return}
