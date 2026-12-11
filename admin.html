@@ -67,4 +67,41 @@ U.onAuthStateChanged(auth,async u=>{
  $('login').hidden=true;$('panel').hidden=false;$('out').hidden=false;
  startO();
  try{await load()}catch(x){$('list').innerHTML='<div class="empty">تعذّر التحميل. تأكد من نشر قواعد Firestore الجديدة.</div>'}});
-</script></body></html>
+</script><script>
+(function(){
+var D={
+'إلغاء':['Annuler','Cancel','Annulla'],'البائعون':['Vendeurs','Sellers','Venditori'],'البريد':['E-mail','Email','Email'],'الطلبات':['Commandes','Orders','Ordini'],'الكل':['Tout','All','Tutti'],'المنتجات':['Produits','Products','Prodotti'],'بيانات الدخول غير صحيحة':['Identifiants incorrects','Incorrect login details','Credenziali errate'],'تاجر':['Commerçant','Merchant','Commerciante'],'محل':['Boutique','Shop','Negozio'],'تعذّر التحديث':['Échec de la mise à jour','Update failed','Aggiornamento non riuscito'],'تعذّر التحميل':['Échec du chargement','Loading failed','Caricamento non riuscito'],'تعذّر الحذف':['Échec de la suppression','Delete failed','Eliminazione non riuscita'],'تم الاتصال':['Contacté','Contacted','Contattato'],'جديد':['Nouveau','New','Nuovo'],'حذف نهائي':['Supprimer définitivement','Delete permanently','Elimina definitivamente'],'حذف نهائي للطلب؟':['Supprimer définitivement la commande ?','Permanently delete this order?','Eliminare definitivamente l\'ordine?'],'حذف نهائي للمنتج؟':['Supprimer définitivement le produit ?','Permanently delete this product?','Eliminare definitivamente il prodotto?'],'خروج':['Déconnexion','Log out','Esci'],'دخول':['Connexion','Log in','Accedi'],'دخول المسؤول':['Connexion administrateur','Admin login','Accesso amministratore'],'رجوع':['Retour','Back','Indietro'],'رجوع للمراجعة':['Remettre en révision','Back to review','Rimetti in revisione'],'رفض':['Refuser','Reject','Rifiuta'],'شركة مسجلة':['Société enregistrée','Registered company','Società registrata'],'قبول':['Accepter','Approve','Approva'],'قيد المراجعة':['En attente','Pending','In revisione'],'كلمة السر':['Mot de passe','Password','Password'],'لا توجد طلبات':['Aucune demande','No requests','Nessuna richiesta'],'لا توجد منتجات':['Aucun produit','No products','Nessun prodotto'],'لوحة الإدارة':['Administration','Admin panel','Pannello admin'],'مرفوض':['Refusé','Rejected','Rifiutato'],'مصنّع':['Fabricant','Manufacturer','Produttore'],'مقبول':['Accepté','Approved','Approvato'],'مكتمل':['Terminé','Completed','Completato'],'ملغى':['Annulé','Cancelled','Annullato'],'مورد':['Fournisseur','Supplier','Fornitore'],'نشر':['Publier','Publish','Pubblica'],'هذا الحساب لا يملك صلاحية الإدارة':['Ce compte n\'a pas les droits d\'administration','This account has no admin rights','Questo account non ha i diritti di amministratore'],'تأكد من نشر قواعد':['Vérifiez que les règles sont publiées','Make sure the rules are published','Verifica che le regole siano pubblicate']};
+var IDX={fr:0,en:1,it:2},lang='ar',busy=false;
+try{lang=localStorage.getItem('adm_lang')||'ar'}catch(e){}
+var AR=Object.keys(D);
+function tr(s,toAr){
+ var t=s.trim();if(!t)return s;
+ var out=t;
+ if(D[t]&&lang!=='ar')out=D[t][IDX[lang]];
+ else{
+  var m=t.match(/^(.+?)( \(\d+\)|: .*)$/);
+  if(m&&D[m[1]]&&lang!=='ar')out=D[m[1]][IDX[lang]]+m[2];
+  else if(t.indexOf('لوحة الإدارة')>-1&&lang!=='ar'){out=t.replace('لوحة الإدارة',D['لوحة الإدارة'][IDX[lang]])}
+  else if(t.indexOf(' / ')>0&&lang!=='ar'){out=t.split(' / ').map(function(p){return D[p]?D[p][IDX[lang]]:p}).join(' / ')}
+ }
+ return s.replace(t,function(){return out})}
+var rec=new WeakMap();
+function walk(n){
+ if(n.nodeType===3){var v=n.nodeValue,r=rec.get(n);if(!r||v!==r.shown){r={ar:v,shown:v};rec.set(n,r)}var nv=tr(r.ar);if(nv!==v){n.nodeValue=nv}r.shown=nv;return}
+ if(n.nodeType!==1||/^(SCRIPT|STYLE)$/.test(n.tagName))return;
+ if(n.tagName==='INPUT'&&n.placeholder!==undefined){if(!n.dataset.ph)n.dataset.ph=n.placeholder;n.placeholder=tr(n.dataset.ph)}
+ for(var c=n.firstChild;c;c=c.nextSibling)walk(c)}
+function apply(){busy=true;document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';walk(document.body);busy=false}
+var _a=window.alert,_c=window.confirm;
+window.alert=function(m){return _a.call(window,tr(String(m)))};
+window.confirm=function(m){return _c.call(window,tr(String(m)))};
+var sel=document.createElement('select');sel.id='alng';sel.style.cssText='margin-inline-end:6px;padding:6px;border-radius:8px;border:1px solid #C6A45A;background:#10243D;color:#C6A45A;font:inherit';
+[['ar','العربية'],['fr','Français'],['en','English'],['it','Italiano']].forEach(function(x){var o=document.createElement('option');o.value=x[0];o.textContent=x[1];sel.appendChild(o)});
+sel.value=lang;
+var h=document.querySelector('header'),rf=document.getElementById('rf');h.insertBefore(sel,rf);
+sel.onchange=function(){lang=sel.value;try{localStorage.setItem('adm_lang',lang)}catch(e){}apply()};
+new MutationObserver(function(){if(!busy){busy=true;try{walk(document.body)}finally{busy=false}}}).observe(document.body,{childList:true,subtree:true,characterData:true});
+apply();
+})();
+</script>
+</body></html>
