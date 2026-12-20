@@ -420,6 +420,7 @@ document.getElementById('ordForm').addEventListener('submit',async e=>{e.prevent
 #cbI input{flex:1;border:0;padding:12px;font:inherit;min-width:0;outline:0}
 #cbI button{border:0;background:#C6A45A;color:#10243D;padding:0 16px;font-weight:700;cursor:pointer}
 </style>
+<script>window.NVAI="https://noisy-glade-4cf0.novarqmarket.workers.dev";</script>
 <button id="cbF" aria-label="Chat">💬</button>
 <div id="cbP" role="dialog"><div id="cbH"><span id="cbT"></span><button id="cbX" aria-label="Close">×</button></div><div id="cbM"></div><div id="cbQ"></div><form id="cbI"><input id="cbIn" autocomplete="off"><button>➤</button></form></div>
 <script>
@@ -534,12 +535,22 @@ function ans(s){var d=L();var raw=s.toLowerCase();if(/^\s*(bo?u?n?jour|bonsoir|s
   if(c>0&&c>=n){n=c;best=x}});return best?best[1]:null}
 function send(q,em){var d=L(),E=window.EJS||{};if(!(E.key&&E.service&&E.template)){add(d.ko,'cbb');return}
  fetch('https://api.emailjs.com/api/v1.0/email/send',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({service_id:E.service,template_id:E.template,user_id:E.key,template_params:{product:'Question client (Chatbot)',qty:'-',price:'-',seller:'-',city:'-',country:'-',address:'-',phone:'-',email:em,note:q}})}).then(function(r){if(!r.ok)throw 0;add(d.ok,'cbb')}).catch(function(){add(d.ko,'cbb')})}
+var H=[];
+function human(v){var d=L();pend=v;add(d.nf,'cbb');add(d.em,'cbb')}
+function ai(v){var U=window.NVAI;if(!U){human(v);return}
+ H.push({role:'user',content:v});H=H.slice(-8);
+ var w=document.createElement('div');w.className='cbm cbb';w.textContent='…';M.appendChild(w);M.scrollTop=M.scrollHeight;
+ var ctl=new AbortController(),tm=setTimeout(function(){ctl.abort()},20000);
+ fetch(U,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:H,lang:document.documentElement.lang}),signal:ctl.signal})
+ .then(function(r){if(!r.ok)throw 0;return r.json()})
+ .then(function(j){clearTimeout(tm);if(!j||!j.reply)throw 0;w.textContent=j.reply;H.push({role:'assistant',content:j.reply});M.scrollTop=M.scrollHeight;if(j.human){pend=v;add(L().em,'cbb')}})
+ .catch(function(){clearTimeout(tm);if(w.parentNode)M.removeChild(w);H.pop();human(v)})}
 document.getElementById('cbF').onclick=function(){P.classList.toggle('on');if(P.classList.contains('on')&&!open0){open0=true;draw();add(L().hi,'cbb')}};
 document.getElementById('cbX').onclick=function(){P.classList.remove('on')};
 document.getElementById('cbI').onsubmit=function(e){e.preventDefault();var v=IN.value.trim();if(!v)return;add(v,'cbu');IN.value='';var d=L();
  if(pend){if(/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)){var q=pend;pend=null;send(q,v)}else{var a2=ans(v);if(a2){pend=null;add(a2,'cbb')}else add(d.bad,'cbb')}return}
- var a=ans(v);if(a){add(a,'cbb')}else{pend=v;add(d.nf,'cbb');add(d.em,'cbb')}};
-document.getElementById('lang').addEventListener('change',function(){if(open0){M.innerHTML='';pend=null;draw();add(L().hi,'cbb')}});
+ var a=ans(v);if(a){add(a,'cbb');return}ai(v)};
+document.getElementById('lang').addEventListener('change',function(){if(open0){M.innerHTML='';pend=null;H=[];draw();add(L().hi,'cbb')}});
 })();
 </script>
 </body>
