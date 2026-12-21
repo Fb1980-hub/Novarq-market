@@ -537,11 +537,12 @@ function send(q,em){var d=L(),E=window.EJS||{};if(!(E.key&&E.service&&E.template
  fetch('https://api.emailjs.com/api/v1.0/email/send',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({service_id:E.service,template_id:E.template,user_id:E.key,template_params:{product:'Question client (Chatbot)',qty:'-',price:'-',seller:'-',city:'-',country:'-',address:'-',phone:'-',email:em,note:q}})}).then(function(r){if(!r.ok)throw 0;add(d.ok,'cbb')}).catch(function(){add(d.ko,'cbb')})}
 var H=[];
 function human(v){var d=L();pend=v;add(d.nf,'cbb');add(d.em,'cbb')}
+function cat(){try{return Array.prototype.slice.call(document.querySelectorAll('.pc[data-pid]'),0,12).map(function(c){var b=c.querySelector('b'),p=c.querySelector('.price');return(b?b.textContent:'')+' ('+(p?p.dataset.eur:'')+' EUR)'}).join('; ').slice(0,900)}catch(e){return''}}
 function ai(v){var U=window.NVAI;if(!U){human(v);return}
  H.push({role:'user',content:v});H=H.slice(-8);
  var w=document.createElement('div');w.className='cbm cbb';w.textContent='…';M.appendChild(w);M.scrollTop=M.scrollHeight;
  var ctl=new AbortController(),tm=setTimeout(function(){ctl.abort()},20000);
- fetch(U,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:H,lang:document.documentElement.lang}),signal:ctl.signal})
+ fetch(U,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:H,lang:document.documentElement.lang,catalog:cat()}),signal:ctl.signal})
  .then(function(r){if(!r.ok)throw 0;return r.json()})
  .then(function(j){clearTimeout(tm);if(!j||!j.reply)throw 0;w.textContent=j.reply;H.push({role:'assistant',content:j.reply});M.scrollTop=M.scrollHeight;if(j.human){pend=v;add(L().em,'cbb')}})
  .catch(function(){clearTimeout(tm);if(w.parentNode)M.removeChild(w);H.pop();human(v)})}
